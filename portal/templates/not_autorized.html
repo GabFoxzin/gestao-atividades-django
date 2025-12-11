@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block page_style %}
+
+{% endblock %}
+
+{% block page %}
+    <span class="alert alert-danger my-2 py-3">Você não tem autorização para cadastrar um novo usuario!</span>
+    <a href="{% url 'home' %}">Voltar Para a Página Inicial</a>
+{% endblock %}
+
+{% block page_script %}
+
+{% endblock %}

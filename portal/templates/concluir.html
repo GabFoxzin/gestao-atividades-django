@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block page_style %}
+    <style>
+        #form-tela{
+            width: 100%;
+            margin: 20px 0px;
+        }
+        .msg{
+            animation: forwards 3s esconder !important;
+        }
+        @keyframes esconder {
+            0%, 70%{display: block;}
+            100%{display: none;}
+        }
+    </style>
+{% endblock %}
+
+{% block page %}
+    <div id="adm" hidden>{{usuario.perfil.nome}}</div>
+    <div id="msgs">
+    {% if messages %}
+        {% for message in messages %}
+            <div {% if message.tags %} class="msg alert alert-{{ message.tags }}"{% endif %}>{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    </div>
+    <h1 class="d-flex align-items-center justify-content-start w-100">
+        <a href="{% url 'atividades' %}" class="btn btn-primary" style="margin-right: 10px;">VOLTAR</a>
+        <button id="btn-edit" class="btn btn-warning" style="margin-right: 10px;">Editar</button>
+        Atividade [ID: {{atividade.pk}}]</h1>
+    <form id="form-tela" action="{% url 'concluir' atividade.id %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button id="btn-save" type="submit" class="btn btn-success w-100" disabled>SALVAR</button>
+    </form>
+{% endblock %}
+
+{% block page_script %}
+    <script>
+        window.onload = () => {
+            let editando = false;
+            const msgs = document.getElementById("msgs");
+            const btnSave = document.getElementById("btn-save");
+            const btnEditar = document.getElementById("btn-edit");
+            document.querySelectorAll("p").forEach(p => {p.className = "w-100 py-2 my-2"})
+            document.querySelectorAll("label").forEach(lb => {lb.className = "form-label fs-5"})
+            document.querySelectorAll("input").forEach(input => {input.className = "form-control"; input.readOnly = true;})
+            document.querySelectorAll("textarea").forEach(ta => {ta.className = "form-control"; ta.readOnly = true; ta.style.resize = "none"})
+            document.querySelectorAll("select").forEach(sel => {sel.className = "form-control";  sel.disabled = true;})
+            btnEditar.addEventListener("click", () => {
+                let adm = document.getElementById("adm").textContent;
+                if(!editando){
+                    btnSave.disabled = false;
+                    msgs.innerHTML = `<div class="msg alert alert-warning">MODO DE EDIÇÃO ATIVADO!</div>`;
+                    document.querySelectorAll("input").forEach(input => {input.readOnly = false;})
+                    document.querySelectorAll("textarea").forEach(ta => {ta.readOnly = false;})
+                    if(adm == "Administrador") document.querySelectorAll("select").forEach(sel => {sel.disabled = false;})
+                    if(adm == "Gestor"){
+                        document.querySelectorAll("select")[0].disabled = false;
+                        document.querySelectorAll("select")[2].disabled = false;
+                    }
+                    if(adm == "Colaborador") document.querySelectorAll("select")[2].disabled = false;
+                }else{
+                    btnSave.disabled = false;
+                    msgs.innerHTML = `<div class="msg alert alert-info">MODO DE EDIÇÃO DESATIVADO!</div>`;
+                    document.querySelectorAll("input").forEach(input => {input.readOnly = true;})
+                    document.querySelectorAll("textarea").forEach(ta => {ta.readOnly = true;})
+                    document.querySelectorAll("select").forEach(sel => {sel.disabled = true;})
+                }   
+                editando = !editando;
+            })
+        }
+    </script>
+{% endblock %}

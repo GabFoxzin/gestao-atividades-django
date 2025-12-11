@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block page_style %}
+    <style>
+        body{
+            background-color: rgb(33, 37, 44) !important;
+        }
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block page %}
+    <div class="container">
+        <div class="row">
+            <div class="col-5 bg bg-secondary rounded d-flex align-items-center justify-content-center">
+                <form action="{% url 'cadastrar' %}" method="post" class="w-100 text-start text-light">
+                    <h2 style="margin-top: 20px;">CADASTRO</h2>
+                    {% csrf_token %}
+                    {{form.as_p}}
+                    <button type="submit" class="btn btn-primary w-100" style="margin-bottom: 20px;">CADASTRAR</button>
+                </form>
+            </div>
+            <div class="col">
+                <img class="rounded" src="{% static 'imagens/login.jpg' %}" alt="">
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block page_script %}
+<script>
+        window.onload = () => {
+            document.querySelectorAll("p").forEach(p => {p.className = "w-100"})
+            document.querySelectorAll("label").forEach(lb => {lb.className = "form-label fs-5 my-0 "})
+            document.querySelectorAll("input").forEach(input => {input.className = "form-control"})
+            document.querySelectorAll("textarea").forEach(ta => {ta.className = "form-control"; ta.style.resize = "none"})
+            document.querySelectorAll("select").forEach(sel => {sel.className = "form-control";})
+        }
+    </script>
+{% endblock %}

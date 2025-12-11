@@ -1,0 +1,48 @@
+<!doctype html>
+{% load static %}
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PORTAL DO COLABORADOR</title>
+  {% block page_style %}
+  {% endblock %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <div style="box-shadow: 0 0 10px black;"
+    class="w-100 bg bg-dark flex-column align-items-center justify-content-center py-3 text-center d-flex text-light fs-2">
+    PORTAL DO COLABORADOR
+    {% if usuario %}
+    <div class="d-flex">
+      <span class="btn btn-info mx-1">{{usuario.perfil.nome}}</span>
+      {% if usuario.perfil.nome == "Administrador" %}
+        <a class="btn btn-primary mx-1" href="/admin/portal/atividades/add/">Cadastrar Atividade</a>
+        <a class="btn btn-primary mx-1" href="/admin/">Painel de Administração do Django</a>
+        <a href="{% url 'cadastrar' %}" class="btn btn-success" style="text-decoration: none;">Cadastrar um novo Usuario</a>
+      {% elif usuario.perfil.nome == "Gestor" %}
+        <a class="btn btn-primary mx-1" href="/admin/portal/atividades/add/">Cadastrar Atividade</a>
+      {% endif %}
+      <form action="{% url 'logout' %}" class="btn  mx-1 p-0" method="post">
+          {% csrf_token %}
+          <button class="btn btn-warning" type="submit">Sair</button>
+      </form>
+    </div>
+    {% endif%}
+  </div>
+  <div class="container my-3">
+    {% block page %}
+    {% endblock %}
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  {% block page_script %}
+  {% endblock %}
+</body>
+
+</html>
